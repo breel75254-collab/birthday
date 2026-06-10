@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Birthday Puzzle Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<?php
+$name = htmlspecialchars($_GET['name']);
+echo "<h1 class='bubbly-name'>🎂 Happy Birthday, $name! 🎉🎈</h1>";
+?>
+
+<p id="level" style="font-size:1.5em;">Level 1</p>
+<p id="question" style="font-size:1.5em;"></p>
+<div id="options"></div>
+<p id="timer" style="font-size:2em; color:red; margin:20px;">⏳ 5</p>
+<p id="result" style="font-size:1.3em; margin-top:20px;"></p>
+
+<!-- Sound effects -->
+<audio id="tick" src="tick.mp3"></audio>
+<audio id="hooray" src="hooray.mp3"></audio>
+<audio id="fail" src="fail.mp3"></audio>
+
+<!-- Background music -->
+<audio id="bgmusic" autoplay loop>
+  <source src="birthday_song.mp3" type="audio/mpeg">
+</audio>
+
+<script src="script.js"></script>
+<!-- Background music -->
+<audio id="bgmusic" autoplay loop>
+  <source src="birthday_song.mp3" type="audio/mpeg">
+  Your browser does not support audio.
+</audio>
+</body>
+</html>

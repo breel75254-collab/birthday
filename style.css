@@ -1,0 +1,118 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: linear-gradient(135deg, #ff69b4, #ffcc00, #00ffcc, #ff6600);
+    font-family: Comic Sans MS, cursive, sans-serif;
+    text-align: center;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    animation: bgFlash 5s infinite alternate;
+}
+
+@keyframes bgFlash {
+    from { filter: brightness(100%); }
+    to { filter: brightness(150%); }
+}
+
+/* Bubbly animated name */
+.bubbly-name {
+    font-size: 3em;
+    color: #ffeb3b;
+    text-shadow: 2px 2px 5px #000;
+    animation: bubble 2s infinite;
+    display: inline-block;
+}
+
+@keyframes bubble {
+    0%   { transform: scale(1); }
+    25%  { transform: scale(1.2); }
+    50%  { transform: scale(0.9); }
+    75%  { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* Flashy input box */
+input[type="text"] {
+    padding: 15px;
+    font-size: 20px;
+    border-radius: 15px;
+    border: none;
+    outline: none;
+    text-align: center;
+    background: linear-gradient(135deg, #ffcc00, #00ffcc);
+    color: #333;
+    box-shadow: 0 0 20px rgba(255,255,255,0.8);
+    margin: 20px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    font-weight: bold;
+    animation: bounce 2s infinite; /* bubbly bounce */
+}
+
+input[type="text"]:focus {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px rgba(255,255,255,1);
+    background: linear-gradient(135deg, #ff69b4, #ffcc00);
+}
+
+/* Bubbly bounce animation for input */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    25% { transform: translateY(-5px); }
+    50% { transform: translateY(5px); }
+    75% { transform: translateY(-3px); }
+}
+
+/* Flashy button */
+button {
+    background: #00ffcc;
+    border: none;
+    padding: 15px 25px;
+    font-size: 22px;
+    cursor: pointer;
+    border-radius: 15px;
+    transition: transform 0.2s;
+    color: #333;
+    font-weight: bold;
+    margin: 10px;
+    box-shadow: 0 0 20px rgba(255,255,255,0.8);
+}
+button:hover {
+    transform: scale(1.2);
+}
+
+/* Confetti */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background-color: red;
+    animation: fall 3s linear infinite;
+    z-index: 999;
+}
+@keyframes fall {
+    0% { transform: translateY(-10vh) rotate(0deg); }
+    100% { transform: translateY(100vh) rotate(360deg); }
+}
+
+/* Balloons */
+.balloon {
+    position: fixed;
+    bottom: -150px;
+    width: 60px;
+    height: 80px;
+    background: radial-gradient(circle at 30% 30%, #ff69b4, #ff1493);
+    border-radius: 50%;
+    animation: float 6s ease-in-out infinite;
+    z-index: 998;
+}
+@keyframes float {
+    0% { transform: translateY(0) }
+    100% { transform: translateY(-120vh) }
+}

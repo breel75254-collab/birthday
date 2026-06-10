@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Birthday Puzzle Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>🎉 Welcome to the Birthday Puzzle Adventure! 🎂</h1>
+    <p style="font-size:1.5em;">Enter the name of the birthday star:</p>
+    <form action="puzzle.php" method="GET">
+        <input type="text" name="name" placeholder="Type the name here..." required onfocus="playMusic()">
+        <br>
+        <button type="submit">Start Game 🎈</button>
+    </form>
+
+    <!-- Background music -->
+    <audio id="bgmusic" loop>
+        <source src="birthday_song.mp3" type="audio/mpeg">
+        Your browser does not support audio.
+    </audio>
+
+    <script>
+        function playMusic() {
+            let bg = document.getElementById("bgmusic");
+            bg.play();
+        }
+    </script>
+</body>
+</html>
