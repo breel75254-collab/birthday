@@ -20,10 +20,21 @@
     </audio>
 
     <script>
-        function playMusic() {
-            let bg = document.getElementById("bgmusic");
-            bg.play();
-        }
-    </script>
+function startGame() {
+    // Get the name typed in the input box
+    let playerName = document.querySelector("input[name='name']").value;
+    // If a name is entered, redirect to puzzle.html with the name in the URL
+    if (playerName.trim() !== "") {
+        window.location.href = "puzzle.html?name=" + encodeURIComponent(playerName);
+    } else {
+        alert("Please enter the birthday star's name!");
+    }
+}
+</script>
+<form onsubmit="startGame(); return false;">
+    <input type="text" name="name" placeholder="Type the name here..." required>
+    <br>
+    <button type="submit">Start Game 🎈</button>
+</form>
 </body>
 </html>
